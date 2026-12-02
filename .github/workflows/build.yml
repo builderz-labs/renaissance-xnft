@@ -1,0 +1,33 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: yarn
+      - name: Install dependencies (frozen lockfile, no lifecycle scripts)
+        run: yarn install --frozen-lockfile --ignore-scripts
+      - name: Typecheck and build
+        env:
+          # Public Solana RPC endpoint; no secrets are used in CI.
+          VITE_HELIUS_RPC_PROXY: https://api.mainnet-beta.solana.com
+        run: yarn build
