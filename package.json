@@ -24,7 +24,7 @@
     "@solana/spl-token": "^0.3.7",
     "@solana/wallet-adapter-base": "^0.9.20",
     "@solana/wallet-adapter-react": "^0.15.28",
-    "@solana/web3.js": "^1.73.2",
+    "@solana/web3.js": "^1.74.1",
     "@tanstack/react-query": "^4.24.6",
     "@tanstack/react-query-devtools": "^4.26.0",
     "add": "^2.0.6",
